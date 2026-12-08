@@ -1,0 +1,361 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>@ViewBag.Title - MVC E-commerce Project</title>
+    <link href="~/Content/MyContent/css/bootstrap.css" rel="stylesheet" />
+    <link href="~/Content/MyContent/css/font-awesome.css" rel="stylesheet" />
+    <link href="~/Content/MyContent/css/jquery.simpleLens.css" rel="stylesheet" />
+    <link href="~/Content/MyContent/css/jquery.smartmenus.bootstrap.css" rel="stylesheet" />
+    <link href="~/Content/MyContent/css/nouislider.css" rel="stylesheet" />
+    <link href="~/Content/MyContent/css/sequence-theme.modern-slide-in.css" rel="stylesheet" />
+    <link href="~/Content/MyContent/css/slick.css" rel="stylesheet" />
+    <link href="~/Content/MyContent/css/style.css" rel="stylesheet" />
+
+    <style>
+        /* Dark Theme Backgrounds */
+        #aa-header, #menu, #aa-footer, .aa-footer-bottom {
+            background-color: #0b1222 !important;
+        }
+
+        /* FIX: Ensure all top-right nav text is white */
+        .aa-header-top-right .aa-head-top-nav-right li,
+        .aa-header-top-right .aa-head-top-nav-right li a {
+            color: #ffffff !important;
+        }
+
+        /* White Logo Section */
+        .aa-header-bottom {
+            background-color: #ffffff !important;
+            padding: 15px 0;
+        }
+
+        /* Logo Text Styling */
+        .brand-text h3 {
+            color: #0b1222;
+            font-weight: 800;
+            margin: 0;
+            font-family: sans-serif;
+        }
+
+        .text-primary {
+            color: #2563eb !important;
+        }
+        /* Blue underscore */
+        .text-success {
+            color: #059669 !important;
+        }
+        /* .ORG green */
+
+        /* Navigation Bar */
+        .navbar-default {
+            background-color: transparent !important;
+            border: none;
+            margin-bottom: 0;
+        }
+
+        .navbar-nav li a {
+            color: #f8fafc !important;
+            font-weight: 600;
+            text-transform: capitalize;
+            background-color: transparent !important;
+        }
+
+        .navbar-collapse {
+            background-color: transparent !important;
+            border: none;
+        }
+
+        #menu .menu-area .navbar-default .navbar-nav .open a {
+            background-color: #2563eb !important;
+        }
+
+        /* Search Box Pills */
+        .aa-search-box input {
+            border: 1px solid #e2e8f0;
+            border-radius: 25px 0 0 25px;
+            padding: 8px 20px;
+        }
+
+        .aa-search-box button {
+            border-radius: 0 25px 25px 0;
+            background-color: #2563eb !important;
+            color: white;
+            border: none;
+        }
+
+        /* Footer Navigation */
+        #aa-footer .aa-footer-top {
+            padding: 60px 0;
+            background-color: #0b1222;
+        }
+
+        #aa-footer h3 {
+            color: #ffffff;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .aa-footer-nav li a {
+            color: #94a3b8 !important;
+            font-size: 16px !important;
+            transition: 0.3s;
+            padding: 5px 0;
+            display: block;
+        }
+
+            .aa-footer-nav li a:hover {
+                color: #ffffff !important;
+                text-decoration: none;
+            }
+
+        .aa-footer-social a {
+            background: #1e293b;
+            color: white;
+            width: 35px;
+            height: 35px;
+            line-height: 35px;
+            text-align: center;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+            transition: 0.3s;
+        }
+
+            .aa-footer-social a:hover {
+                background: #2563eb;
+            }
+    </style>
+
+    <script src="~/Content/MyContent/js/jquery.min.js"></script>
+
+    <link href="~/Content/MyContent/Intellisence/css/jquery-ui.min.css" rel="stylesheet" />
+    <script src="~/Content/MyContent/Intellisence/js/jquery-1.10.2.min.js"></script>
+    <script src="~/Content/MyContent/Intellisence/js/jquery-ui.min.js"></script>
+
+    <script type="text/javascript">
+        $(function () {
+            $("#searchTxtBox").autocomplete({
+                source: '@Url.Action("GetProducts","Product1")'
+            });
+        });
+    </script>
+</head>
+<body>
+    <a class="scrollToTop" href="#"><i class="fa fa-chevron-up"></i></a>
+
+    <header id="aa-header">
+        <div class="aa-header-top">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="aa-header-top-area" style="border-bottom: 1px solid #1e293b;">
+                            <div class="aa-header-top-left">
+                                <div class="cellphone">
+                                    <p style="color: #94a3b8;"><span class="fa fa-phone"></span> 017-6558-6588</p>
+                                </div>
+                            </div>
+                            <div class="aa-header-top-right">
+                                <ul class="aa-head-top-nav-right">
+                                    <li><a href="@(Session["username"] != null ? Url.Action("Index", "Account") : Url.Action("Login", "Account"))">My Account</a></li>
+                                    <li class="hidden-xs">
+                                        <a href="@(Session["username"] != null ? Url.Action("Index", "WishList") : Url.Action("Login", "Account"))">
+                                            Wishlist @if (@ViewBag.WlItemsNo > 0)
+                                            {<text>(@ViewBag.WlItemsNo)</text>}
+                                        </a>
+                                    </li>
+                                    <li class="hidden-xs">
+                                        <a href="@(Session["username"] != null ? Url.Action("Index", "MyCart") : Url.Action("Login", "Account"))">
+                                            Cart @if (@ViewBag.NoOfItem > 0)
+                                            {<text>(@ViewBag.NoOfItem)</text>}
+                                        </a>
+                                    </li>
+                                    <li class="hidden-xs"><a href="@(Session["username"] != null ? Url.Action("Index", "CheckOut") : Url.Action("Login", "Account"))">Checkout</a></li>
+                                    @if (Session["username"] == null)
+                                    {
+                                        <li>@Html.ActionLink("Login", "Login", "Account")</li>
+                                    }
+                                    else
+                                    {
+                                        <li><a href="@Url.Action("Logout","Account")">Logout</a></li>
+                                        <li><a href="#">@Session["username"]</a></li>
+                                    }
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="aa-header-bottom">
+            <div class="container">
+                <div class="row" style="display: flex; align-items: center; flex-wrap: wrap;">
+                    <div class="col-md-4 col-sm-12">
+                        <div class="aa-logo">
+                            <a href="@Url.Action("Index","Home")" style="text-decoration:none; display: flex; align-items: center;">
+                                <div style="background: #2563eb; padding: 12px; border-radius: 12px; margin-right: 15px;">
+                                    <i class="fa fa-shopping-cart" style="color: white; font-size: 24px;"></i>
+                                </div>
+                                <div class="brand-text">
+                                    <h3>NEX<span class="text-primary">_</span>CART <span class="text-success">.ORG</span></h3>
+                                    <small style="color: #64748b; font-weight: 500;">Trusted Online Shopping Platform</small>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-5 col-sm-12">
+                        <div class="aa-search-box">
+                            <form action="@Url.Action("Search","Product1")" method="get" style="display:flex; width: 100%;">
+                                <input type="text" name="products" id="searchTxtBox" placeholder="Search products..." style="flex-grow: 1;">
+                                <button type="submit"><span class="fa fa-search"></span></button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-12">
+                        <div class="aa-cartbox" style="float: right;">
+                            <a class="aa-cart-link" href="#" style="border: 1px solid #e2e8f0; padding: 10px 20px; border-radius: 30px; display: flex; align-items: center;">
+                                <span class="fa fa-shopping-basket" style="color: #0b1222;"></span>
+                                <span class="aa-cart-title" style="color: #0b1222; font-weight: 700; margin: 0 8px;">CART</span>
+                                <span class="badge" style="background: red; border-radius: 50%;">@(ViewBag.NoOfItem ?? 0)</span>
+                            </a>
+                            <div class="aa-cartbox-summary">
+                                <ul>
+                                    @if (Session["username"] != null) { Html.RenderPartial("_CartBox"); }
+                                </ul>
+                                <a class="aa-cartbox-checkout aa-primary-btn" href="@Url.Action("Index","CheckOut")">Checkout</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="menu">
+        <div class="container-fluid">
+            <div class="menu-area">
+                <nav class="navbar navbar-default" role="navigation">
+                    <div class="navbar-header">
+                        <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                            <span class="sr-only">Toggle navigation</span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                        </button>
+                    </div>
+                    <div class="navbar-collapse collapse">
+                        <ul class="nav navbar-nav">
+                            <li><a href="@Url.Action("Index","Home")">Home</a></li>
+                            @{
+                                MyEcommerceAdmin.Models.MyEcommerceDbContext db = new MyEcommerceAdmin.Models.MyEcommerceDbContext();
+                                var Categories = db.Categories.ToList();
+                                int count = 0;
+                                foreach (var cat in Categories)
+                                {
+                                    if (count < 8)
+                                    {
+                                        var subCats = db.SubCategories.Where(x => x.CategoryID == cat.CategoryID).ToList();
+                                        <li>
+                                            <a href="#">@cat.Name <span class="caret"></span></a>
+                                            <ul class="dropdown-menu">
+                                                @foreach (var sub in subCats)
+                                                {
+                                                    <li><a href="@Url.Action("GetProductsByCategory","Product1", new { categoryName = sub.Name.Trim()})">@sub.Name.Trim()</a></li>
+                                                }
+                                            </ul>
+                                        </li>
+                                        count++;
+                                    }
+                                }
+                            }
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </section>
+
+    <div class="container-fluid">
+        @RenderBody()
+    </div>
+
+    <footer id="aa-footer">
+        <div class="aa-footer-top">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-3 col-sm-6">
+                        <div class="aa-footer-widget">
+                            <h3>Important Links</h3>
+                            <ul class="aa-footer-nav">
+                                <li><a href="@Url.Action("Index", "Home")">Home</a></li>
+                                <li><a href="@Url.Action("Index", "admin_Login")">Admin Login</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-2 col-sm-6">
+                        <div class="aa-footer-widget">
+                            <h3>Policy</h3>
+                            <ul class="aa-footer-nav">
+                                <li><a href="#">Delivery</a></li>
+                                <li><a href="#">Returns</a></li>
+                                <li><a href="#">Services</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div class="aa-footer-widget">
+                            <h3>Useful Links</h3>
+                            <ul class="aa-footer-nav">
+                                <li><a href="#">FAQ</a></li>
+                                <li><a href="#">Suppliers</a></li>
+                                <li><a href="#">Search</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="aa-footer-widget">
+                            <h3>Contact</h3>
+                            <address style="color: #94a3b8;">
+                                <p>Patia, Bhubaneswar Odisha</p>
+                                <p><span class="fa fa-phone" style="margin-right: 10px;"></span> 019-7558-7588</p>
+                                <p><span class="fa fa-envelope" style="margin-right: 10px;"></span> help@nexcart.org</p>
+                            </address>
+                            <div class="aa-footer-social">
+                                <a href="#"><span class="fa fa-facebook"></span></a>
+                                <a href="#"><span class="fa fa-twitter"></span></a>
+                                <a href="#"><span class="fa fa-instagram"></span></a>
+                                <a href="#"><span class="fa fa-youtube"></span></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="aa-footer-bottom">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="aa-footer-bottom-area" style="border-top: 1px solid #1e293b; padding: 25px 0; text-align: center;">
+                            <p style="color: #64748b; margin: 0;">&copy; @DateTime.Now.Year - NEX_CART E-Com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/Content/MyContent/js/jquery.unobtrusive-ajax.min.js"></script>
+    <script src="~/Content/MyContent/js/bootstrap.js"></script>
+    <script src="~/Content/MyContent/js/jquery.smartmenus.js"></script>
+    <script src="~/Content/MyContent/js/jquery.smartmenus.bootstrap.js"></script>
+    <script src="~/Content/MyContent/js/sequence.js"></script>
+    <script src="~/Content/MyContent/js/sequence-theme.modern-slide-in.js"></script>
+    <script src="~/Content/MyContent/js/jquery.simpleGallery.js"></script>
+    <script src="~/Content/MyContent/js/jquery.simpleLens.js"></script>
+    <script src="~/Content/MyContent/js/slick.js"></script>
+    <script src="~/Content/MyContent/js/nouislider.js"></script>
+    <script src="~/Content/MyContent/js/custom.js"></script>
+    @RenderSection("scripts", false)
+</body>
+</html>
